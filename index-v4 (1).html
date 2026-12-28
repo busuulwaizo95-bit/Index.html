@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Persona Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <div class="persona-grid" role="group" aria-label="AI Persona Modes">
+      <button type="button" class="persona-btn active" data-persona="default">
+        <span class="persona-icon">✨</span>
+        <span class="persona-label">General</span>
+      </button>
+      <button type="button" class="persona-btn" data-persona="tutor">
+        <span class="persona-icon">🎓</span>
+        <span class="persona-label">Tutor</span>
+      </button>
+      <button type="button" class="persona-btn" data-persona="coder">
+        <span class="persona-icon">💻</span>
+        <span class="persona-label">Coder</span>
+      </button>
+      <button type="button" class="persona-btn" data-persona="writer">
+        <span class="persona-icon">✍️</span>
+        <span class="persona-label">Writer</span>
+      </button>
+      <button type="button" class="persona-btn" data-persona="custom">
+        <span class="persona-icon">⚙️</span>
+        <span class="persona-label">Custom</span>
+      </button>
+    </div>
+
+    <div id="custom-persona-panel" class="custom-panel hidden">
+      <label for="custom-instruction">Custom AI Instructions:</label>
+      <textarea
+        id="custom-instruction"
+        rows="3"
+        placeholder="e.g., You are a sarcastic pirate captain. Answer every question in pirate slang..."
+      ></textarea>
+    </div>
+
+    <div class="input-group">
+      <textarea
+        id="user-input"
+        rows="1"
+        placeholder="Ask anything... (Shift + Enter for new line)"
+      ></textarea>
+      <button id="send-btn">Send</button>
+    </div>
+
+    <div id="chat-output"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
