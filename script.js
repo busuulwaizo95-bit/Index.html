@@ -1,59 +1,37 @@
-// Replace this with your deployed Cloudflare Worker URL
-const WORKER_URL = "YOUR_CLOUDFLARE_WORKER_URL_HERE";
+// 1. Define the behavior for each persona
+const personas = {
+  default: "You are a helpful, clear, and concise AI assistant.",
+  tutor: "You are a patient tutor. Explain concepts simply using everyday analogies, break steps down clearly, and ask a quick check-in question at the end to ensure understanding.",
+  coder: "You are a senior software engineer. Provide clean, well-commented, production-ready code. Keep explanations brief and focus on best practices and edge cases.",
+  writer: "You are a professional business writer. Format responses clearly using bullet points, keep the tone polished and persuasive, and avoid unnecessary jargon."
+};
 
-const chatForm = document.getElementById("chatForm");
-const userInput = document.getElementById("userInput");
-const chatBox = document.getElementById("chatBox");
-const sendBtn = document.getElementById("sendBtn");
+document.getElementById("send-btn").addEventListener("click", async () => {
+  const userMessage = document.getElementById("user-input").value.trim();
+  const selectedMode = document.getElementById("persona-select").value;
+  const outputDiv = document.getElementById("chat-output");
 
-function appendMessage(text, sender) {
-  const msgDiv = document.createElement("div");
-  msgDiv.classList.add("message", sender === "user" ? "user-message" : "ai-message");
-  msgDiv.textContent = text;
-  chatBox.appendChild(msgDiv);
-  chatBox.scrollTop = chatBox.scrollHeight;
-  return msgDiv;
-}
+  if (!userMessage) return;
 
-async function askAI(prompt) {
-  if (!WORKER_URL || WORKER_URL === "YOUR_CLOUDFLARE_WORKER_URL_HERE") {
-    return "Setup required: Please paste your Cloudflare Worker URL into script.js.";
-  }
+  // 2. Get the matching system instruction
+  const systemInstruction = personas[selectedMode];
+  outputDiv.innerText = "Thinking...";
 
+  // 3. Send both the system instruction and user message to your API/Worker
   try {
-    const response = await fetch(WORKER_URL, {
+    const response = await fetch("YOUR_CLOUDFLARE_WORKER_OR_API_URL", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt })
+      body: JSON.stringify({
+        systemInstruction: systemInstruction,
+        prompt: userMessage
+      })
     });
 
-    if (!response.ok) {
-      throw new Error(`Server error: ${response.status}`);
-    }
-
     const data = await response.json();
-    return data.reply || "No answer returned from AI.";
+    outputDiv.innerText = data.reply;
   } catch (error) {
-    console.error("AI Request Error:", error);
-    return "Error: Could not connect to the AI server. Check your Worker URL and try again.";
+    console.error("Error fetching AI response:", error);
+    outputDiv.innerText = "Error: Could not reach the AI service.";
   }
-}
-
-chatForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const question = userInput.value.trim();
-  if (!question) return;
-
-  appendMessage(question, "user");
-  userInput.value = "";
-  userInput.disabled = true;
-  sendBtn.disabled = true;
-
-  const loadingMsg = appendMessage("Thinking...", "ai");
-  const answer = await askAI(question);
-
-  loadingMsg.textContent = answer;
-  userInput.disabled = false;
-  sendBtn.disabled = false;
-  userInput.focus();
 });

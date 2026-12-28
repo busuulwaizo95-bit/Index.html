@@ -3,32 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Izo AI Hub</title>
+  <title>AI Persona Chat</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-container">
-    <header class="app-header">
-      <h1>Izo AI Hub</h1>
-      <p>Ask anything and get live AI answers</p>
-    </header>
+  <div class="chat-container">
+    <div class="chat-controls">
+      <label for="persona-select">AI Mode:</label>
+      <select id="persona-select">
+        <option value="default">General Assistant</option>
+        <option value="tutor">Patient Tutor</option>
+        <option value="coder">Expert Coder</option>
+        <option value="writer">Business Writer</option>
+      </select>
+    </div>
 
-    <main id="chatBox" class="chat-box">
-      <div class="message ai-message">
-        Hello! Ask me a question below to get started.
-      </div>
-    </main>
+    <div class="input-group">
+      <input type="text" id="user-input" placeholder="Ask anything..." />
+      <button id="send-btn">Send</button>
+    </div>
 
-    <form id="chatForm" class="input-area">
-      <input
-        type="text"
-        id="userInput"
-        placeholder="Type your question here..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit" id="sendBtn">Send</button>
-    </form>
+    <div id="chat-output"></div>
   </div>
 
   <script src="script.js"></script>

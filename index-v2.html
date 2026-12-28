@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Izo AI Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout-wrapper">
+    <!-- Sidebar for Quick Prompts & Tools -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>Izo AI Hub</h2>
+        <span class="badge">Live AI</span>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Quick Prompts</h3>
+        <button class="prompt-chip" data-prompt="Summarize the key points of this topic: ">Summarize a topic</button>
+        <button class="prompt-chip" data-prompt="Write a professional email about: ">Draft an email</button>
+        <button class="prompt-chip" data-prompt="Explain this concept in simple terms: ">Explain simply</button>
+        <button class="prompt-chip" data-prompt="Give me 5 creative ideas for: ">Brainstorm ideas</button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Actions</h3>
+        <button id="clearChatBtn" class="action-btn">Clear Conversation</button>
+      </div>
+
+      <footer class="sidebar-footer">
+        <p>Powered by Gemini API & Cloudflare Workers</p>
+      </footer>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <div class="app-container">
+      <header class="app-header">
+        <div>
+          <h1>AI Assistant</h1>
+          <p>Ask questions, brainstorm, or get instant help</p>
+        </div>
+      </header>
+
+      <main id="chatBox" class="chat-box">
+        <div class="message ai-message">
+          <div class="msg-content">Hello! Pick a quick prompt on the left or type any question below to get started.</div>
+        </div>
+      </main>
+
+      <form id="chatForm" class="input-area">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Type your message here..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
